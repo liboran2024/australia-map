@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { CircleMarker, GeoJSON, MapContainer, Polyline, TileLayer, Tooltip, useMapEvents } from "react-leaflet";
 import type { FeatureCollection } from "geojson";
 import "leaflet/dist/leaflet.css";
@@ -65,15 +65,19 @@ export default function AustraliaMap({ onOpenProfile, onOpenCanberra }: { onOpen
         <Polyline positions={tropic} pathOptions={{ color:'transparent', weight:18 }} eventHandlers={{ click:onOpenProfile }}>
           <Tooltip sticky direction="top"><b>南回归线 · 23.5°S</b><br/>点击查看西—东地形剖面</Tooltip>
         </Polyline>
-        {CITIES.map((city) => <CircleMarker key={city.id} center={[city.lat,city.lon]} radius={city.capital?7:4} pathOptions={{ color:'#fff7e2',weight:2,fillColor:city.capital?'#e85d3f':'#183f4b',fillOpacity:1 }} eventHandlers={city.id==='canberra'?{click:onOpenCanberra}:undefined}>
-          <Tooltip permanent direction="right" offset={[6,0]} className="city-label"><b>{city.nameZh}</b><small>{city.nameEn}</small>{city.capital&&<em>点击探索</em>}</Tooltip>
-        </CircleMarker>)}
+        {CITIES.map((city) => <Fragment key={city.id}>
+          {city.id==='canberra'&&<CircleMarker center={[city.lat,city.lon]} radius={22} pathOptions={{color:'transparent',fillColor:'transparent',fillOpacity:0,weight:0}} eventHandlers={{click:onOpenCanberra}} />}
+          <CircleMarker center={[city.lat,city.lon]} radius={city.capital?7:4} pathOptions={{ color:'#fff7e2',weight:2,fillColor:city.capital?'#e85d3f':'#183f4b',fillOpacity:1 }} eventHandlers={city.id==='canberra'?{click:onOpenCanberra}:undefined}>
+            <Tooltip permanent interactive={city.id==='canberra'} direction="right" offset={[6,0]} className={`city-label ${city.id==='canberra'?'city-label-action':''}`} eventHandlers={city.id==='canberra'?{click:onOpenCanberra}:undefined}><b>{city.nameZh}</b><small>{city.nameEn}</small>{city.capital&&<em>点击探索 →</em>}</Tooltip>
+          </CircleMarker>
+        </Fragment>)}
         <CoordinateReader onChange={setCoordinates}/>
       </MapContainer>}
       {tilesFailed&&mode!=='3d'&&<div className="tile-warning"><b>在线底图部分加载失败</b><span>州界、城市与教学入口仍可使用；请检查网络，或切换到本地 3D 地形。</span></div>}
       <div className="map-coordinates">{mode==='3d'?'拖拽旋转 · 右键平移 · 滚轮缩放':coordinates}</div>
       <div className="north-arrow"><b>N</b><span>◆</span></div>
       <ElevationLegend mode={mode} />
+      {mode!=='3d'&&<button className="canberra-quest" onClick={onOpenCanberra}><span>★</span><b>堪培拉生态观察</b><small>进入 360° 教学场景 →</small></button>}
       <button className="profile-quest" onClick={onOpenProfile}><span>23.5°S</span><b>横穿大陆</b><small>开启南回归线剖面任务 →</small></button>
       {infoOpen && <aside className="data-note"><button onClick={()=>setInfoOpen(false)}>×</button><p className="eyebrow">DATA NOTE</p><h2>这一页的数据怎样工作？</h2><p>州界来自澳大利亚统计局 ASGS 2021。二维地形与卫星是联网视觉图层；3D 与剖面读取本地 Geoscience Australia DEM。</p><p>二维地形瓦片的颜色不能直接按右侧高程色带读数。要读取高程，请进入 3D 或剖面视图。</p></aside>}
     </section>

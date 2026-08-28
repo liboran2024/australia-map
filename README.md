@@ -18,6 +18,8 @@
 
 要求 Node.js 20+。Python 仅在重新生成或校验 DEM 时需要。
 
+项目根目录的 `index.html` 是 Vite 的“应用入口模板”：它负责挂载 React，并引用 `src/main.tsx`。它不是已经编译好的独立网页，因此不要用资源管理器双击、以 `file://` 方式打开。TypeScript/React 转换、资源路径和前端路由都需要开发服务器或静态网站服务器处理。
+
 ```bash
 npm install
 npm run dev
@@ -28,6 +30,15 @@ npm run dev
 ```bash
 npm run dev -- --host
 ```
+
+若要检查与 GitHub Pages 相同的生产构建，请运行：
+
+```bash
+npm run build
+npm run preview
+```
+
+随后打开终端显示的本地地址。GitHub Pages 部署的是构建生成的 `dist/` 内容，而不是直接打开根目录的 `index.html`。
 
 发布前检查：
 
