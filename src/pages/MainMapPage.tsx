@@ -1,10 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import LeafletMap from "../components/Map/LeafletMap";
+import AustraliaMap from "../features/map/AustraliaMap";
 
 export default function MainMapPage() {
   const navigate = useNavigate();
-
-  return (
-    <LeafletMap onTropicClick={() => navigate("/profile")} />
-  );
+  return <AustraliaMap onOpenProfile={() => navigate("/profile")} onOpenCanberra={() => navigate("/canberra")} />;
 }

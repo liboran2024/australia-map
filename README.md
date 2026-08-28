@@ -1,30 +1,93 @@
-# 澳大利亚地理探索（Australia Map）
+# 澳大利亚地理探索
 
-第一阶段交付 GitHub Pages 网页预览版；确认后第二阶段再封装 Tauri EXE。
+面向中学地理课堂和团队演示的交互式网页。第一阶段发布 GitHub Pages 预览版；确认课程内容与体验后，第二阶段再封装 Tauri 桌面应用。
 
-## 第一阶段范围
+## 已实现
 
-- 澳大利亚主地图：地形、卫星、3D 地形。
-- 南回归线剖面：南纬 23.5° 西—东高程曲线。
-- 堪培拉周边自然环境 360° 场景、热点和教学卡片。
-- 数据标明来源、许可、联网状态及中国大陆访问风险。
+- 澳大利亚主地图：联网地形、联网卫星、真实 DEM 三维地形。
+- 官方州界：Australian Bureau of Statistics ASGS 2021。
+- 主要城市与堪培拉入口。
+- 南纬 23.5° 南回归线点击入口和西—东高程剖面。
+- 3D 旋转、平移、缩放、经纬度/高程查询、×1 与 ×100 垂直夸张。
+- 堪培拉 360° 教学重建场景和四项观察任务。
+- GitHub Actions 自动部署 GitHub Pages。
 
-预览：<https://liboran2024.github.io/australia-map/>
+当前预览：<https://liboran2024.github.io/australia-map/>
 
-## 运行
+## 本地运行
+
+要求 Node.js 20+。Python 仅在重新生成或校验 DEM 时需要。
 
 ```bash
 npm install
 npm run dev
-npm run build
 ```
 
-开发地址为 `http://localhost:1420`；局域网使用 `npm run dev -- --host`。
+浏览器打开 <http://localhost:1420>。局域网访问：
+
+```bash
+npm run dev -- --host
+```
+
+发布前检查：
+
+```bash
+npm run validate:data
+npm run build
+npm run preview
+```
+
+## 数据与联网
+
+| 功能 | 数据 | 本地/联网 | 中国大陆说明 |
+|---|---|---|---|
+| 3D 与剖面 | Geoscience Australia 1 秒 DEM 的浏览器降采样版 | 本地 | 与网页同源；不依赖海外 API |
+| 州界 | ABS ASGS 2021 generalized boundary | 本地 | 与网页同源 |
+| 地形底图 | OpenTopoMap | 联网 | 跨境网络可能不稳定 |
+| 卫星底图 | Esri World Imagery | 联网 | 跨境网络可能不稳定 |
+| 堪培拉场景 | AI 教学重建全景 | 本地 | 明确标为非现场实拍 |
+| 网页托管 | GitHub Pages | 联网 | 不承诺中国大陆稳定，可部署国内镜像 |
+
+重要区别：OpenTopoMap 的颜色是其在线制图样式，不对应本项目高程图例；数值高程只在 3D 和剖面中使用。
+
+## 项目结构
+
+```text
+docs/                           规划、数据策略、审查记录
+public/data/catalog.json        数据来源清单
+public/data/elevation/v1/       DEM 栅格与元数据
+public/data/boundaries/         ABS 州界 GeoJSON
+public/media/panoramas/         本地 360° 场景
+scripts/data/                   DEM 构建与校验脚本
+src/data/                       地理常量、高程加载与校验
+src/features/map/               主地图
+src/features/terrain/           3D 地形
+src/features/canberra/          360° 查看器
+src/pages/                      地图、剖面、堪培拉页面
+src/styles/                     全局视觉系统
+src-tauri/                      第二阶段桌面封装预留
+```
+
+## 重新生成高程数据
+
+安装 Rasterio 后运行：
+
+```bash
+python -m pip install "rasterio==1.5.1" "affine<3"
+python scripts/data/build_elevation.py
+npm run validate:data
+```
+
+脚本通过 Cloud Optimized GeoTIFF 的 HTTP 范围读取官方数据，不会下载完整的约 32 GB 源文件。输出为 2048×1700 Float32 栅格，当前约 13.3 MB，并带 SHA-256。
 
 ## 文档
 
-- [项目实施规划](docs/PROJECT_PLAN.md)
-- [数据与联网策略](docs/DATA_STRATEGY.md)
-- [审查记录](docs/AUDIT_REPORT.md)
+- [第一阶段实施规划](docs/PROJECT_PLAN.md)
+- [数据与中国大陆访问策略](docs/DATA_STRATEGY.md)
+- [审查与重构记录](docs/AUDIT_REPORT.md)
 
-当前分支：`codex/phase1-rebuild`；重构前标签：`pre-phase1-rebuild-2026-08-28`。
+## Git 存档
+
+- 旧版原型分支：`codex/archive-claude-prototype-2026-08-28`
+- 旧版原型标签：`archive-claude-prototype-2026-08-28`
+- 当前重构分支：`codex/australia-education-rebuild`

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "updatedAt": "2026-08-29",
+  "datasets": [
+    {
+      "id": "ga-srtm-dem-1sec-browser-v1",
+      "title": "Australia SRTM-derived DEM — browser edition",
+      "type": "elevation-raster",
+      "provider": "Geoscience Australia / Digital Earth Australia",
+      "sourceUrl": "https://knowledge.dea.ga.gov.au/data/external-data/ga-srtm-1-second-dem/",
+      "license": "CC BY 4.0",
+      "storage": "local",
+      "chinaAccess": "same-origin; depends on website host",
+      "notes": "Browser downsample; 2D analytical color, 3D terrain and profile share this dataset."
+    },
+    {
+      "id": "abs-asgs2021-states-generalised",
+      "title": "States and Territories — ASGS Edition 3 (2021)",
+      "type": "administrative-boundary",
+      "provider": "Australian Bureau of Statistics",
+      "sourceUrl": "https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/STE/MapServer",
+      "license": "CC BY 4.0",
+      "storage": "local",
+      "chinaAccess": "same-origin; depends on website host"
+    },
+    {
+      "id": "opentopomap",
+      "title": "OpenTopoMap",
+      "type": "online-map-tiles",
+      "provider": "OpenTopoMap / OpenStreetMap contributors",
+      "sourceUrl": "https://opentopomap.org/",
+      "license": "CC BY-SA",
+      "storage": "remote",
+      "chinaAccess": "uncertain"
+    },
+    {
+      "id": "canberra-learning-panorama-v1",
+      "title": "Canberra-region educational reconstruction",
+      "type": "equirectangular-panorama",
+      "provider": "OpenAI image generation for project prototyping",
+      "license": "project asset; not documentary evidence",
+      "storage": "local",
+      "chinaAccess": "same-origin; depends on website host",
+      "notes": "AI-generated teaching reconstruction, explicitly labelled as non-photographic field evidence."
+    }
+  ]
+}

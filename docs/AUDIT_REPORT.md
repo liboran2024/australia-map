@@ -1,6 +1,18 @@
 # 项目审查与修改记录
 
-日期：2026-08-28
+日期：2026-08-29
+
+## 2026-08-29 重构结果
+
+- 旧版已推送至 GitHub 存档分支和标签。
+- 删除错误的 `public/elevation.bin` 及其 Web Mercator 拼接脚本。
+- 从 Digital Earth Australia 官方 COG 生成 2048×1700 本地 DEM，附元数据与 SHA-256。
+- 采用 ABS ASGS 2021 generalized GeoJSON 替换来源不明的手工州界。
+- 重写主地图、3D 地形、剖面和堪培拉页面，删除两套重复组件与乱码文件。
+- 3D 与剖面共用同一高程加载器；数据错误时明确拒绝伪造回退。
+- 页面和 Three.js 按路由/模式懒加载；主入口 JS 构建块约 327 KB。
+- 本地浏览器完成四页面视觉检查，并移除会导致 3D 卡死的在线 HDR 依赖。
+- `npm run validate:data` 与 `npm run build` 已通过。
 
 ## P0 问题
 

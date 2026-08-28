@@ -1,16 +1,25 @@
-import { HashRouter, Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import MainMapPage from "./pages/MainMapPage";
-import ProfilePage from "./pages/ProfilePage";
 
-function App() {
+const ProfilePage = lazy(() => import("./pages/ProfilePage"));
+const CanberraPage = lazy(() => import("./pages/CanberraPage"));
+
+function LoadingScreen() {
+  return <div className="loading-screen"><div className="loading-mark">AUS</div><p>正在载入地理资料…</p></div>;
+}
+
+export default function App() {
   return (
     <HashRouter>
-      <Routes>
-        <Route path="/" element={<MainMapPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
-      </Routes>
+      <Suspense fallback={<LoadingScreen />}>
+        <Routes>
+          <Route path="/" element={<MainMapPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/canberra" element={<CanberraPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
     </HashRouter>
   );
 }
-
-export default App;
