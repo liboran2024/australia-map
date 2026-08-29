@@ -28,3 +28,4 @@ src-tauri/target
 
 # Local tooling
 .claude/
+data/source-assets/

@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "validate:data": "python scripts/data/validate_elevation.py",
-    "build:data": "python scripts/data/build_boundaries.py && python scripts/data/build_elevation.py",
+    "build:data": "python scripts/data/build_boundaries.py && python scripts/data/build_elevation.py && python scripts/data/optimize_web_assets.py",
     "preview": "vite preview",
     "tauri": "tauri"
   },

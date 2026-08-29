@@ -1,6 +1,6 @@
 {
   "id": "ga-srtm-dem-1sec-browser-v1",
-  "version": 1,
+  "version": 2,
   "width": 2048,
   "height": 1700,
   "bounds": {
@@ -9,9 +9,9 @@
     "east": 153.9998611117613,
     "north": -10.000138888696277
   },
-  "minElevation": -16.307640075683594,
-  "maxElevation": 2052.84375,
-  "noDataValue": -9999.0,
+  "minElevation": -16,
+  "maxElevation": 2053,
+  "noDataValue": -32768,
   "source": "Geoscience Australia SRTM-derived 1 Second DEM Version 1.0",
   "sourceUrl": "https://data.dea.ga.gov.au/projects/elevation/ga_srtm_dem1sv1_0/dem1sv1_0.tif",
   "catalogueId": "72759",
@@ -22,5 +22,8 @@
   "outputResolution": "2048 × 1700, approximately 4.4 km at the equator",
   "resampling": "GDAL average using the COG overview pyramid",
   "generatedAt": "2026-08-28T17:05:49.880720+00:00",
-  "sha256": "63083c66b296b10d78d3a3aabc167af329424afd438f08d35d196b692ec17370"
+  "sha256": "226500f0d802dedd911130d4da084aa5c5400f1a8f3663530f2fca3d2f6a6c90",
+  "storage": "little-endian signed Int16 metres",
+  "dataFile": "elevation.i16",
+  "reliefFile": "terrain-relief.webp"
 }

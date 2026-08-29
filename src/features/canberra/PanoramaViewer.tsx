@@ -4,7 +4,7 @@ import { useRef } from "react";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 
-function Sphere({src}:{src:string}){const texture=useLoader(THREE.TextureLoader,src);texture.colorSpace=THREE.SRGBColorSpace;return <mesh scale={[-1,1,1]}><sphereGeometry args={[12,64,40]}/><meshBasicMaterial map={texture} side={THREE.BackSide}/></mesh>}
+function Sphere({src}:{src:string}){const texture=useLoader(THREE.TextureLoader,src);texture.colorSpace=THREE.SRGBColorSpace;texture.minFilter=THREE.LinearFilter;return <mesh scale={[-1,1,1]}><sphereGeometry args={[12,48,32]}/><meshBasicMaterial map={texture} side={THREE.BackSide}/></mesh>}
 
 export default function PanoramaViewer({src}:{src:string}){
   const controls=useRef<OrbitControlsImpl>(null);

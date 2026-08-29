@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 export type ElevationMetadata = {
-  id: string; version: 1; width: number; height: number;
+  id: string; version: 1 | 2; width: number; height: number;
   bounds: { west: number; south: number; east: number; north: number };
   minElevation: number; maxElevation: number; noDataValue: number;
   source: string; sourceUrl: string; license: string;
@@ -10,7 +10,7 @@ export type ElevationMetadata = {
 
 export class ElevationDataset {
   constructor(readonly metadata: ElevationMetadata, readonly values: Float32Array) {
-    if (metadata.version !== 1) throw new Error("不支持的高程数据版本");
+    if (metadata.version !== 2) throw new Error("不支持的高程数据版本");
     if (metadata.width * metadata.height !== values.length) throw new Error("高程样本数与元数据不一致");
     const { west, east, south, north } = metadata.bounds;
     if (west < 110 || west > 115 || east < 153 || east > 156 || south > -42 || north < -12 || north > -8) {
@@ -42,8 +42,8 @@ export function loadElevationDataset(): Promise<ElevationDataset> {
   const base = `${import.meta.env.BASE_URL}data/elevation/v1`;
   pending = Promise.all([
     fetch(`${base}/metadata.json`).then((r) => { if (!r.ok) throw new Error(`高程元数据加载失败（${r.status}）`); return r.json() as Promise<ElevationMetadata>; }),
-    fetch(`${base}/elevation.f32`).then((r) => { if (!r.ok) throw new Error(`高程栅格加载失败（${r.status}）`); return r.arrayBuffer(); }),
-  ]).then(([metadata, buffer]) => (cached = new ElevationDataset(metadata, new Float32Array(buffer))));
+    fetch(`${base}/elevation.i16`).then((r) => { if (!r.ok) throw new Error(`高程栅格加载失败（${r.status}）`); return r.arrayBuffer(); }),
+  ]).then(([metadata, buffer]) => (cached = new ElevationDataset(metadata, Float32Array.from(new Int16Array(buffer)))));
   return pending;
 }
 

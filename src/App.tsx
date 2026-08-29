@@ -3,7 +3,7 @@ import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import MainMapPage from "./pages/MainMapPage";
 
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
-const CanberraPage = lazy(() => import("./pages/CanberraPage"));
+const FieldClassroomPage = lazy(() => import("./pages/CanberraPage"));
 
 function LoadingScreen() {
   return <div className="loading-screen"><div className="loading-mark">AUS</div><p>正在载入地理资料…</p></div>;
@@ -16,7 +16,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<MainMapPage />} />
           <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/canberra" element={<CanberraPage />} />
+          <Route path="/field/:siteId" element={<FieldClassroomPage />} />
+          <Route path="/canberra" element={<Navigate to="/field/canberra" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

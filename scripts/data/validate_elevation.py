@@ -24,9 +24,9 @@ def bilinear(data: np.ndarray, meta: dict, lon: float, lat: float) -> float:
 
 def main() -> None:
     meta = json.loads((DATA_DIR / "metadata.json").read_text(encoding="utf-8"))
-    raw = (DATA_DIR / "elevation.f32").read_bytes()
+    raw = (DATA_DIR / "elevation.i16").read_bytes()
     assert hashlib.sha256(raw).hexdigest() == meta["sha256"], "SHA-256 mismatch"
-    values = np.frombuffer(raw, dtype="<f4")
+    values = np.frombuffer(raw, dtype="<i2").astype(np.float32)
     assert values.size == meta["width"] * meta["height"], "sample count mismatch"
     grid = values.reshape(meta["height"], meta["width"])
     assert 112 <= meta["bounds"]["west"] <= 114

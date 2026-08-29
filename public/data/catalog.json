@@ -24,24 +24,14 @@
       "chinaAccess": "same-origin; depends on website host"
     },
     {
-      "id": "opentopomap",
-      "title": "OpenTopoMap",
-      "type": "online-map-tiles",
-      "provider": "OpenTopoMap / OpenStreetMap contributors",
-      "sourceUrl": "https://opentopomap.org/",
-      "license": "CC BY-SA",
-      "storage": "remote",
-      "chinaAccess": "uncertain"
-    },
-    {
-      "id": "canberra-learning-panorama-v1",
-      "title": "Canberra-region educational reconstruction",
+      "id": "australia-field-classroom-panoramas-v1",
+      "title": "Four regional educational reconstructions",
       "type": "equirectangular-panorama",
       "provider": "OpenAI image generation for project prototyping",
       "license": "project asset; not documentary evidence",
       "storage": "local",
       "chinaAccess": "same-origin; depends on website host",
-      "notes": "AI-generated teaching reconstruction, explicitly labelled as non-photographic field evidence."
+      "notes": "Canberra ecology, Cairns rainforest, Pilbara mining and southeast wheat-sheep farming. AI-generated teaching reconstructions, explicitly labelled as non-photographic field evidence."
     }
   ]
 }
