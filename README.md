@@ -4,7 +4,7 @@
 
 ## 已实现
 
-- 澳大利亚主地图：本地 DEM 地形、联网卫星、真实 DEM 三维地形。
+- 澳大利亚主地图：OpenTopoMap＋本地 DEM 兜底、联网卫星、真实 DEM 三维地形。
 - 官方州界：Australian Bureau of Statistics ASGS 2021。
 - 主要城市与四个代表性实地课堂入口。
 - 南纬 23.5° 南回归线点击入口和西—东高程剖面。
@@ -52,13 +52,14 @@ npm run preview
 
 | 功能 | 数据 | 本地/联网 | 中国大陆说明 |
 |---|---|---|---|
-| 2D 地形、3D 与剖面 | Geoscience Australia 1 秒 DEM 的浏览器降采样版 | 本地 | 与网页同源；不依赖海外 API |
+| 2D 地形兜底、3D 与剖面 | Geoscience Australia 1 秒 DEM 的浏览器降采样版 | 本地 | 与网页同源；不依赖海外 API |
 | 州界 | ABS ASGS 2021 generalized boundary | 本地 | 与网页同源 |
+| 地形视觉层 | OpenTopoMap | 联网＋按浏览缓存 | 大陆可能失败；失败自动露出本地 DEM |
 | 卫星底图 | Esri World Imagery | 联网 | 跨境网络可能不稳定 |
 | 四个实地课堂 | AI 教学重建全景 | 本地 | 明确标为非现场实拍；可替换为授权实景 |
 | 网页托管 | GitHub Pages | 联网 | 不承诺中国大陆稳定，可部署国内镜像 |
 
-二维地形、3D 和剖面共享同一份本地 DEM。二维地形按项目高程色带生成分层设色与晕渲；精确高程以 3D 指针和剖面读数为准。
+3D 和剖面共享同一份本地 DEM。OpenTopoMap 色彩属于其地图样式，不能按项目高程图例直接读数；精确高程以 3D 指针和剖面读数为准。
 
 ## 项目结构
 
@@ -94,6 +95,7 @@ npm run validate:data
 
 - [第一阶段实施规划](docs/PROJECT_PLAN.md)
 - [数据与中国大陆访问策略](docs/DATA_STRATEGY.md)
+- [OpenTopoMap 缓存与离线边界](docs/OPENTOPOMAP_CACHING.md)
 - [审查与重构记录](docs/AUDIT_REPORT.md)
 
 ## Git 存档

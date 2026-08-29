@@ -46,7 +46,7 @@
 - [x] 以 Geoscience Australia 1 秒 DEM 为权威源。
 - [x] 生成 2048×1700 浏览器降采样版并记录算法和哈希。
 - [x] 3D 与剖面共用 `ElevationDataset` 查询服务。
-- [x] 2D 地形改由同一 DEM 本地生成，不再依赖 OpenTopoMap。
+- [x] 2D 地形恢复 OpenTopoMap 视觉层，并保留同一 DEM 本地兜底与按浏览缓存。
 - [x] 高程压缩为 Int16 米值，全景压缩为 WebP，并在主地图后台预加载。
 - [x] 加入 Kosciuszko、Lake Eyre、Canberra 和 Perth 控制点测试。
 

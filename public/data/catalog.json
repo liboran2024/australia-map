@@ -24,6 +24,17 @@
       "chinaAccess": "same-origin; depends on website host"
     },
     {
+      "id": "opentopomap-runtime",
+      "title": "OpenTopoMap online visual layer",
+      "type": "online-map-tiles",
+      "provider": "OpenTopoMap / OpenStreetMap contributors / SRTM",
+      "sourceUrl": "https://opentopomap.org/",
+      "license": "CC BY-SA",
+      "storage": "remote with view-only runtime cache",
+      "chinaAccess": "uncertain; local DEM relief remains visible on failure",
+      "notes": "No bulk prefetch. Cache contains only tiles requested by ordinary user navigation."
+    },
+    {
       "id": "australia-field-classroom-panoramas-v1",
       "title": "Four regional educational reconstructions",
       "type": "equirectangular-panorama",

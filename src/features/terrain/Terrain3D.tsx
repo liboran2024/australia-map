@@ -8,7 +8,7 @@ function TerrainMesh({ exaggeration, onCoordinate }: { exaggeration: number; onC
   const state = useElevationDataset();
   const geometry = useMemo(() => {
     if (state.status !== "ready") return null;
-    const cols=200, rows=166, width=41, depth=34;
+    const cols=240, rows=199, width=41, depth=34;
     const positions:number[]=[]; const colors:number[]=[]; const indices:number[]=[]; const land:boolean[]=[];
     const color=new THREE.Color();
     for(let y=0;y<rows;y++) for(let x=0;x<cols;x++) {

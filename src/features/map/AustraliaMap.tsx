@@ -24,11 +24,11 @@ function ElevationLegend({mode}:{mode:ViewMode}) {
   return (
     <aside className={`map-legend ${collapsed ? "is-collapsed" : ""}`} style={position?{left:position.x,top:position.y,right:'auto'}:undefined}>
       <button className="legend-heading" onClick={() => {if(!moved.current)setCollapsed((v)=>!v);moved.current=false;}} onPointerDown={(event)=>{const rect=event.currentTarget.parentElement!.getBoundingClientRect();moved.current=false;drag.current={dx:event.clientX-rect.left,dy:event.clientY-rect.top,startX:event.clientX,startY:event.clientY};if(!position)setPosition({x:rect.left,y:rect.top});}} aria-expanded={!collapsed} title="拖动位置；点击折叠">
-        <span><b>图例</b><small>{mode==='satellite'?'地图符号与边界':'本地 DEM 高程'}</small></span><span>{collapsed ? "＋" : "−"}</span>
+        <span><b>图例</b><small>{mode==='3d'?'本地 DEM 高程':'地图符号与边界'}</small></span><span>{collapsed ? "＋" : "−"}</span>
       </button>
-      {!collapsed && <div className={`legend-body ${mode==='satellite'?'symbols-only':''}`}>
-        {mode!=='satellite'&&<><div className="legend-scale" style={{ background: `linear-gradient(to top, ${ELEVATION_STOPS.map((s) => s.color).join(",")})` }} /><div className="legend-labels">{[...ELEVATION_STOPS].reverse().map((stop) => <span key={stop.value}>{stop.label}</span>)}</div></>}
-        {mode!=='3d'&&<div className="legend-symbols"><span><i className="state-symbol" />州及领地边界</span><span><i className="city-symbol" />主要城市</span><span><i className="capital-symbol">★</i>国家首都</span><span><i className="tropic-symbol" />南回归线</span><small>{mode==='terrain'?'分层设色与晕渲由本地 DEM 生成。':'卫星影像为在线图层，不对应固定海拔色带。'}</small></div>}
+      {!collapsed && <div className={`legend-body ${mode!=='3d'?'symbols-only':''}`}>
+        {mode==='3d'&&<><div className="legend-scale" style={{ background: `linear-gradient(to top, ${ELEVATION_STOPS.map((s) => s.color).join(",")})` }} /><div className="legend-labels">{[...ELEVATION_STOPS].reverse().map((stop) => <span key={stop.value}>{stop.label}</span>)}</div></>}
+        {mode!=='3d'&&<div className="legend-symbols"><span><i className="state-symbol" />州及领地边界</span><span><i className="city-symbol" />主要城市</span><span><i className="capital-symbol">★</i>国家首都</span><span><i className="tropic-symbol" />南回归线</span><small>{mode==='terrain'?'OpenTopoMap 在线显示；访问失败时自动露出本地 DEM 地形。已浏览瓦片会在设备上缓存。':'卫星影像为在线图层，不对应固定海拔色带。'}</small></div>}
       </div>}
     </aside>
   );
@@ -58,8 +58,10 @@ export default function AustraliaMap({ onOpenProfile, onOpenFieldSite }: { onOpe
     <section className="map-stage">
       {mode === "3d" ? <Suspense fallback={<div className="panel-loading">正在建立三维地形…</div>}><Terrain3D /></Suspense> :
       <MapContainer className="leaflet-map" center={[-27.4, 134.3]} zoom={4} minZoom={4} maxZoom={9} maxBounds={[[-47,107],[-7,160]]} zoomControl attributionControl>
-        {mode === "terrain" ? <ImageOverlay url={`${import.meta.env.BASE_URL}data/elevation/v1/terrain-relief.webp`} bounds={[[-44.00014,112.99986],[-10.00014,153.99986]]} opacity={1} attribution="Elevation © Geoscience Australia · local DEM relief" /> :
-          <TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}" attribution="Tiles © Esri — Source: Esri and imagery providers" eventHandlers={{tileerror:()=>setTilesFailed(true)}} />}
+        {mode === "terrain" ? <>
+          <ImageOverlay pane="tilePane" zIndex={0} url={`${import.meta.env.BASE_URL}data/elevation/v1/terrain-relief.webp`} bounds={[[-44.00014,112.99986],[-10.00014,153.99986]]} opacity={1} attribution="Fallback elevation © Geoscience Australia" />
+          <TileLayer zIndex={1} url="https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png" maxZoom={17} attribution="Map data © OpenStreetMap contributors, SRTM | Map style © OpenTopoMap (CC-BY-SA)" eventHandlers={{tileerror:()=>setTilesFailed(true)}} />
+        </> : <TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}" attribution="Tiles © Esri — Source: Esri and imagery providers" eventHandlers={{tileerror:()=>setTilesFailed(true)}} />}
         {states && <GeoJSON data={states} style={{ color: mode==='satellite'?'#f4d889':'#fff7dc', weight:1.5, opacity:.95, fillColor:'#d9b678', fillOpacity: mode==='terrain'?.07:.02 }} />}
         <Polyline positions={tropic} pathOptions={{ color:'#ffcf5a', weight:2, dashArray:'8 7', opacity:.95 }} />
         <Polyline positions={tropic} pathOptions={{ color:'transparent', weight:18 }} eventHandlers={{ click:onOpenProfile }}>
@@ -73,13 +75,13 @@ export default function AustraliaMap({ onOpenProfile, onOpenFieldSite }: { onOpe
         </Fragment>)}
         <CoordinateReader onChange={setCoordinates}/>
       </MapContainer>}
-      {tilesFailed&&mode==='satellite'&&<div className="tile-warning"><b>在线卫星图部分加载失败</b><span>本地地形、州界、城市与教学入口仍可使用。</span></div>}
+      {tilesFailed&&mode!=='3d'&&<div className="tile-warning"><b>{mode==='terrain'?'OpenTopoMap 部分瓦片未到达':'在线卫星图部分加载失败'}</b><span>{mode==='terrain'?'已自动显示本地 DEM 兜底，不会出现灰色空格。':'本地地形、州界、城市与教学入口仍可使用。'}</span></div>}
       <div className="map-coordinates">{mode==='3d'?'拖拽旋转 · 右键平移 · 滚轮缩放':coordinates}</div>
       <div className="north-arrow"><b>N</b><span>◆</span></div>
       <ElevationLegend mode={mode} />
       {mode!=='3d'&&<button className="canberra-quest" onClick={()=>onOpenFieldSite('canberra')}><span>◈</span><b>澳大利亚实地课堂</b><small>4 个代表性地区 · 360° 观察 →</small></button>}
       <button className="profile-quest" onClick={onOpenProfile}><span>23.5°S</span><b>横穿大陆</b><small>开启南回归线剖面任务 →</small></button>
-      {infoOpen && <aside className="data-note"><button onClick={()=>setInfoOpen(false)}>×</button><p className="eyebrow">DATA NOTE</p><h2>这一页的数据怎样工作？</h2><p>州界来自澳大利亚统计局 ASGS 2021。二维地形、3D 与剖面均读取本地 Geoscience Australia DEM；只有卫星图需要联网。</p><p>本地二维地形使用同一份 DEM 生成分层设色与晕渲，可按图例理解海拔等级；精确数值请进入 3D 或剖面视图。</p></aside>}
+      {infoOpen && <aside className="data-note"><button onClick={()=>setInfoOpen(false)}>×</button><p className="eyebrow">DATA NOTE</p><h2>这一页的数据怎样工作？</h2><p>地形模式优先显示 OpenTopoMap，并在其下铺设本地 Geoscience Australia DEM 兜底；卫星模式使用 Esri 在线影像。州界来自 ABS ASGS 2021。</p><p>OpenTopoMap 的颜色属于其制图样式，不能按项目高程色带直接读数。精确高程请进入 3D 或剖面；二者读取同一份本地 DEM。</p></aside>}
     </section>
   </main>;
 }
